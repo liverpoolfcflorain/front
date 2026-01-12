@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Live Football</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="font-family" href="./DS-DIGIT.TTF">
+
+<style>
+* { box-sizing: border-box; }
+
+/* ================= FONTS ================= */
+@font-face {
+  font-family: "DS-DIGIT";
+  src: url("./DS-DIGIT.TTF") format("truetype");
+}
+
+/* ================= BODY ================= */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #000;
+  color: #ae8208;
+  overflow: hidden;
+}
+
+/* ================= HEADER ================= */
+.header-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+}
+
+.header-left {
+  width: 70%;
+  background: #0b2a5b;
+  padding: 18px 30px;
+  font-size: 30px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.header-right {
+  width: 30%;
+  background: #0b2a5b;
+  padding: 18px;
+  font-size: 50px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* ================= MAIN ================= */
+.main {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 70%;
+  height: calc(100vh - 70px);
+  padding: 30px;
+  overflow: hidden;
+}
+
+/* Background watermark */
+.main::before {
+  content: "";
+  position: absolute;
+  left: -35%;
+  top: 60%;
+  transform: translateY(-50%);
+  width: 70%;
+  height: 100%;
+  background: url("./a7218a52-bd99-4332-8ed5-a35619d78cec1.jpg") no-repeat center;
+  background-size: contain;
+  opacity: .18;
+  z-index: -1;
+}
+
+/* ================= MATCH INFO ================= */
+.match-info {
+  position: absolute;
+  top: 10px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 25px;
+}
+
+.venue {
+  margin-top: 10px;
+  font-weight: lighter;
+}
+
+/* ================= SCOREBOARD ================= */
+.scoreboard {
+  margin-top: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  align-content: center;
+
+}
+
+.team {
+  text-align: center;
+}
+
+.team-name {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.score {
+  font-size: 120px;
+  color: #db0202c6;
+  font-family: "DS-DIGIT";
+}
+
+.center {
+  text-align: center;
+}
+
+.live {
+  color: #db0202c6;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.timer {
+  font-size: 120px;
+  color: rgb(22, 208, 22);
+  font-family: "DS-DIGIT";
+}
+
+.quarter-display {
+  font-size: 24px;
+  color: #ae8208;
+  margin-top: 10px;
+}
+
+/* ================= SCORERS ================= */
+.scorers {
+  position: absolute;
+  top: 400px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 32px;
+  color: #db0202c6;
+}
+
+.scorers div {
+  width: 45%;
+}
+
+.scorers div:last-child {
+  text-align: right;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+  position: absolute;
+  top: 70px;
+  right: 0;
+  width: 30%;
+  height: calc(100vh - 70px);
+  background: #e6e6e6;
+  overflow-y: auto;
+}
+
+.sidebar-title {
+  display: none;
+}
+
+.previous-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.previous-button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+}
+
+.previous-button:hover .previous-match {
+  background: #e0e0e0;
+  transform: translateX(5px);
+  transition: all 0.3s ease;
+}
+
+.previous-match {
+  background: #f5f5f5;
+  padding: 12px;
+  border-left: 10px solid #d4a017;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+}
+
+.prev-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.prev-teams {
+  font-weight: bold;
+  color: #0b2a5b;
+  font-size: 14px;
+}
+
+.prev-score {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.prev-date {
+  font-size: 13px;
+  color: #555;
+}
+
+.none {
+  display: none;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .header-row {
+    position: relative;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .header-left,
+  .header-right {
+    width: 100%;
+    position: relative;
+    padding: 15px 20px;
+    font-size: 24px;
+  }
+
+  .header-right {
+    display: none;
+  }
+
+  .main,
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .main {
+    padding: 20px;
+  }
+
+  .sidebar {
+    margin-top: 20px;
+  }
+
+  .sidebar-title {
+    display: block;
+    background: #0b2a5b;
+    color: #ae8208;
+    padding: 15px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .match-info {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    font-size: 14px;
+    gap: 5px;
+  }
+
+  .scoreboard {
+    position: relative;
+    top: 0;
+    height: auto;
+    padding: 20px 0;
+  }
+
+  .score {
+    font-size: 48px;
+  }
+
+  .timer {
+    font-size: 48px;
+  }
+
+  .team-name {
+    font-size: 18px;
+  }
+
+  .scorers {
+    position: relative;
+    top: 0;
+    margin-top: 20px;
+    font-size: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header-row">
+  <div class="header-left" id="title">LIVE FOOTBALL</div>
+  <div class="header-right">PREVIOUS FIXTURES</div>
+</div>
+
+<div class="main">
+  <div class="match-info">
+    <div id="fixtureInfo"></div>
+    <div id="fixtureTime"></div>
+    <div class="venue" id="venue">VENUE: AITCHISON COLLEGE GROUND</div>
+  </div>
+
+  <div class="scoreboard">
+    <div class="team">
+      <div class="team-name" id="team1"></div>
+      <div class="score" id="score1"></div>
+    </div>
+
+    <div class="center">
+      <div class="live" id="live">LIVE</div>
+      <div class="timer" id="time">0:00</div>
+      <div class="quarter-display" id="quarter"></div>
+    </div>
+
+    <div class="team">
+      <div class="team-name" id="team2"></div>
+      <div class="score" id="score2"></div>
+    </div>
+  </div>
+
+  <div class="scorers">
+    <div id="scorers1"></div>
+    <div id="scorers2"></div>
+  </div>
+</div>
+
+<div class="sidebar">
+  <div class="sidebar-title">PREVIOUS FIXTURES</div>
+  <ul class="previous-list" id="previousList"></ul>
+</div>
+
+<script>
+// UPDATED: Change API URL to your local PHP backend
+const api = 'http://localhost/cricket-api/index.php';
+const id = new URLSearchParams(location.search).get("id");
+
+const normalize = s => s?.toLowerCase().replace(/\s+/g, "");
+
+function formatTime(sec) {
+  if (isNaN(sec)) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${s.toString().padStart(2, "0")}`;
+}
+
+function parseDate(d) {
+  if (!d) return null;
+  const [dd, mm, yy] = d.split("-").map(Number);
+  return new Date(yy, mm - 1, dd);
+}
+
+async function loadMatch() {
+  try {
+    const r = await fetch(`${api}/matches/${id}`);
+    const d = await r.json();
+
+    title.textContent = d.title || "LIVE FOOTBALL";
+
+    team1.textContent = d.team?.toUpperCase();
+    team2.textContent = d.vs?.toUpperCase();
+    score1.textContent = d.team1Score ?? 0;
+    score2.textContent = d.team2Score ?? 0;
+    time.textContent = formatTime(Number(d.matchClock));
+    live.textContent = d.currentState ? "LIVE" : "";
+
+    // Display quarter if available
+    if (d.quater) {
+      document.getElementById('quarter').textContent = `Q${d.quater}`;
+    } else {
+      document.getElementById('quarter').textContent = "";
+    }
+
+    fixtureInfo.innerHTML = `${d.team?.toUpperCase()} VS ${d.vs?.toUpperCase()}<br>${d.venue || ""}`;
+    fixtureTime.textContent = `${d.date || ""} ${d.time || ""}`;
+
+    // Update venue
+    if (d.venue) {
+      document.getElementById('venue').textContent = `VENUE: ${d.venue.toUpperCase()}`;
+    }
+
+    // Goals are stored as JSON in MySQL - display goal scorers
+    if (d.goals && d.goals.team1) {
+      scorers1.innerHTML = d.goals.team1.map(g => 
+        `${g.scorer} ⚽ '${g.time}`
+      ).join("<br>") || "";
+    } else {
+      scorers1.innerHTML = "";
+    }
+
+    if (d.goals && d.goals.team2) {
+      scorers2.innerHTML = d.goals.team2.map(g => 
+        `${g.scorer} ⚽ '${g.time}`
+      ).join("<br>") || "";
+    } else {
+      scorers2.innerHTML = "";
+    }
+
+    loadPrevious(d);
+  } catch (error) {
+    console.error('Error loading match:', error);
+  }
+}
+
+async function loadPrevious(current) {
+  try {
+    const r = await fetch(`${api}/save-matches`);
+    const matches = await r.json();
+
+    const t1 = normalize(current.team);
+    const t2 = normalize(current.vs);
+    const sport = normalize(current.sport);
+    const curDate = parseDate(current.date);
+
+    const previousList = document.getElementById('previousList');
+    previousList.innerHTML = "";
+
+    const filtered = matches
+      .filter(m => {
+        const a = normalize(m.team);
+        const b = normalize(m.vs);
+        const d = parseDate(m.date);
+        return d && d < curDate && normalize(m.sport) === sport &&
+          ((a === t1 && b === t2) || (a === t2 && b === t1));
+      })
+      .sort((a, b) => parseDate(b.date) - parseDate(a.date))
+      .slice(0, 10);
+
+    filtered.forEach(m => {
+      // CHANGED: m._id to m.id
+      previousList.innerHTML += `
+        <button class="previous-button" onclick="openMatchDetails('${m.id}')">
+          <li class="previous-match">
+            <div class="prev-row">
+              <span class="prev-teams">${m.team.toUpperCase()} vs ${m.vs.toUpperCase()}</span>
+              <span class="prev-score">${m.team1Score} - ${m.team2Score}</span>
+              <span class="prev-date">${m.date}</span>
+            </div>
+          </li>
+        </button>
+      `;
+    });
+
+    if (previousList.innerHTML === '') {
+      previousList.classList.add('none');
+    } else {
+      previousList.classList.remove('none');
+    }
+
+  } catch (error) {
+    console.error('Error loading previous matches:', error);
+  }
+}
+
+function openMatchDetails(matchId) {
+  window.location.href = `newpage.html?id=${matchId}`;
+}
+
+loadMatch();
+setInterval(loadMatch, 3000);
+</script>
+
+</body>
+</html>

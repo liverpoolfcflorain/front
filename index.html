@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Scoreboard</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f2f2f2;
+}
+
+/* ================= TOP IMAGE ================= */
+
+.top-image {
+  position: relative;
+  width: 100%;
+  height: min(50vh);
+  background-image: url('./new-image.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center 35%;
+}
+
+.top-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.25),
+    rgba(0,0,0,0.7)
+  );
+}
+
+.top-image {
+  position: relative;
+  height: min(50vh, 320px);
+  background-image: url('./new-image.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center 30%;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .top-image {
+    height: 220px;
+    background-position: center 30%;
+  }
+}
+
+@media (max-width: 480px) {
+  .top-image {
+    height: 120px;
+    background-position: center 20%;
+  }
+}
+
+/* ================= HERO TEXT ================= */
+
+.hero-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 2;
+}
+
+.hero-overlay h1 {
+  color: #c9a227;
+  font-size: 28px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.hero-overlay span {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #c9a227;
+  text-transform: uppercase;
+  margin-bottom:5px;
+}
+
+@media (max-width: 480px) {
+  .hero-overlay h1 {
+    font-size: 22px;
+  }
+  .hero-overlay span {
+    font-size: 11px;
+  }
+}
+
+/* ================= MENU BUTTON ================= */
+
+.menu-page {
+  width: 26px;
+  height: 26px;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: none;
+  border: none;
+  z-index: 3;
+}
+
+/* ================= TABS ================= */
+
+.tabs {
+  display: flex;
+  background: #0b2a5b;
+}
+
+.tab {
+  flex: 1;
+  padding: 14px 6px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 600;
+  color: #c9a227;
+  letter-spacing: 0.5px;
+  font-size: 14px;
+}
+
+.tab.active {
+  border-bottom: 4px solid #c9a227;
+}
+
+@media (max-width: 480px) {
+  .tab {
+    font-size: 13px;
+  }
+}
+
+/* ================= FIXTURES ================= */
+
+.fixtures {
+  padding: 16px;
+}
+
+.fixture-card {
+  background: #fff;
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 16px;
+  border-left: 6px solid #0b2a5b;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  cursor: pointer;
+}
+
+.fixture-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.match-date {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #777;
+  text-transform: uppercase;
+}
+
+.match-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0b2a5b;
+  margin-top: 2px;
+}
+
+/* ================= SCORE ROW ================= */
+/* Live match styling */
+.fixture-card.live {
+  background: linear-gradient(135deg, #0b2a5b 0%, #1a4380 100%);
+  border-left: 6px solid #c9a227;
+  box-shadow: 0 6px 20px rgba(11, 42, 91, 0.3);
+}
+
+@media (max-width: 480px) {
+  .live-badge {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+}
+
+.fixture-card.live .team,
+.fixture-card.live .score,
+.fixture-card.live .match-time,
+.fixture-card.live .match-date {
+  color: #fff !important;
+}
+
+/* Live indicator badge */
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: #ff0000;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: 4px;
+  letter-spacing: 1px;
+  animation: pulse 2s infinite;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: white;
+  border-radius: 50%;
+  margin-right: 6px;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.team {
+  width: 40%;
+  font-weight: 600;
+  color: #333;
+  font-size: 28px;
+  word-wrap: break-word;
+}
+
+.team.right {
+  text-align: right;
+}
+
+.score {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0b2a5b;
+  letter-spacing: 0.5px;
+  text-align: center;
+  min-width: 80px;
+}
+
+@media (max-width: 768px) {
+  .team {
+    font-size: 18px;
+    width: 42%;
+  }
+
+  .hero-overlay span{
+    margin-bottom: -10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .score {
+    font-size: 11px;
+    min-width: 70px;
+  }
+  .fixture-card {
+    padding: 12px;
+  }
+  .img{
+    width: 10px;
+    height: 10px;
+    right: -10px;
+    top: 5px;
+  }
+}
+
+/* ================= COLLEGE THEME ================= */
+
+body.college .tabs {
+  background: #0b2a5b;
+}
+
+body.college .tab.active {
+  border-bottom-color: #c9a227;
+}
+
+body.college .fixture-card {
+  background: white;
+}
+
+body.college .score,
+body.college .match-time {
+  color: #0b2a5b;
+}
+
+body.college .hero-overlay h1 {
+  color: #c9a227;
+}
+
+.new{
+  color:#0b2a5b ;
+  background-color:#c9a227;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-image">
+  <button class="menu-page" onclick="location.href='login.html'">
+    <img src="./download__10_-removebg-preview.png" class="img">
+  </button>
+
+  <div class="hero-overlay">
+    <span id="subtitle">Inter-House Sports</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('fixture', this)">College Fixtures</div>
+  <div class="tab " onclick="switchTab('ih', this)">Inter-House</div>
+</div>
+
+<div class="fixtures" id="fixtures"></div>
+
+<script>
+// UPDATED: Change API URL to your local PHP backend
+const api = 'http://localhost/cricket-api/index.php';
+
+let allMatches = [];
+let currentType = 'fixture';
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, m =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])
+  );
+}
+
+async function loadMatches() {
+  try {
+    const res = await fetch(`${api}/matches/match`);
+    allMatches = await res.json();
+    renderMatches();
+  } catch (error) {
+    console.error('Error loading matches:', error);
+  }
+}
+
+function switchTab(type, el) {
+  currentType = type;
+
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+
+  document.body.classList.toggle('college', type === 'fixture');
+
+  document.getElementById('subtitle').textContent =
+    type === 'fixture' ? 'College Team Sports' : 'Inter-House Sports';
+
+  renderMatches();
+}
+
+function renderMatches() {
+  const container = document.getElementById('fixtures');
+  container.innerHTML = '';
+
+  let filtered = allMatches
+    .filter(m => m.type === currentType)
+    .sort((a, b) => {
+      // Live matches first
+      if (a.currentState && !b.currentState) return -1;
+      if (!a.currentState && b.currentState) return 1;
+      return 0;
+    });
+
+  filtered.forEach(match => {
+    const card = document.createElement('div');
+    card.className = 'fixture-card';
+
+    if (match.currentState) {
+      card.classList.add('live');
+    }
+
+    card.innerHTML = `
+      <div class="fixture-header">
+        <div class="match-date">${escapeHtml(match.date || '')}</div>
+        <div class="match-time">${escapeHtml(match.time || '')}</div>
+        ${match.currentState ? '<div class="live-badge"><span class="live-dot"></span>LIVE NOW</div>' : ''}
+      </div>
+
+      <div class="score-row">
+        <div class="team">${capitalizeWords(escapeHtml(match.team))}</div>
+        <div class="score">${capitalizeWords(match.school)} School - ${capitalizeWords(match.sport)}</div>
+        <div class="team right">${capitalizeWords(escapeHtml(match.vs))}</div>
+      </div>
+    `;
+
+    card.onclick = () => {
+      const pages = {
+        cricket: 'cricket.html',
+        football: 'football.html',
+        hockey: 'hockey.html',
+        rugby: 'rugby.html',
+        athletics: 'athletics.html',
+        horseriding: 'horse.html',
+        basketball: 'basketball.html',
+        squash: 'squash.html'
+      };
+      
+      // CHANGED: match._id to match.id
+      if (pages[match.sport]) {
+        location.href = `${pages[match.sport]}?id=${match.id}`;
+      }
+    };
+
+    container.appendChild(card);
+  });
+}
+
+function capitalizeWords(str) {
+  return str
+    .split(' ')
+    .map(word => {
+      if (word.length === 0) return word;
+      return word[0].toUpperCase() + word.slice(1).toLowerCase();
+    })
+    .join(' ');
+}
+
+loadMatches();
+</script>
+
+</body>
+</html>

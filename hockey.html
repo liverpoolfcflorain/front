@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Live Hockey</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="font-family" href="./digital-7 (italic).ttf">
+<link rel="font-family" href="./Bastone Diamond Serif Demo.otf">
+<link rel="font-family" href="./DS-DIGIT.TTF">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+/* ================= FONTS ================= */
+@font-face {
+  font-family: "DS-DIGIT";
+  src: url("./DS-DIGIT.TTF") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Digital7Italic";
+  src: url("./digital-7 (italic).ttf") format("truetype");
+  font-weight: normal;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "BastoneDiamond";
+  src: url("../Bastone Diamond Serif Demo.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ================= BODY ================= */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #000;
+  color: #ae8208;
+  overflow: hidden;
+}
+
+/* ================= MAIN ================= */
+.main {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 70%;
+  height: calc(100vh - 70px);
+  padding: 30px;
+  overflow: hidden;
+}
+
+/* BACKGROUND LOGO */
+.main::before {
+  content: "";
+  position: absolute;
+  left: -35%;
+  top: 60%;
+  transform: translateY(-50%);
+  width: 70%;
+  height: 100%;
+  background: url('./a7218a52-bd99-4332-8ed5-a35619d78cec1.jpg') no-repeat center;
+  background-size: contain;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* MATCH INFO */
+.match-info {
+  position: absolute;
+  top: 10px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: lighter;
+}
+
+/* ================= SCOREBOARD ================= */
+.scoreboard {
+  position: absolute;
+  top: 120px;
+  left: 0;
+  width: 100%;
+  height: 240px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+}
+
+.team {
+  text-align: center;
+}
+
+.team-name {
+  font-size: 24px;
+  font-weight: bold;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.score {
+  font-size: 90px;
+  color: #db0202c6;
+  font-family: "DS-DIGIT", monospace;
+}
+
+.center {
+  text-align: center;
+}
+
+.live {
+  color: #db0202c6;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 30px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.timer {
+  font-size: 80px;
+  font-family: "DS-DIGIT", monospace;
+  color: rgb(22, 208, 22);
+}
+
+/* ================= SCORERS ================= */
+.scorers {
+  position: absolute;
+  top: 400px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 26px;
+  color: #db0202c6;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.scorers div {
+  width: 45%;
+}
+
+.scorers div:last-child {
+  text-align: right;
+}
+
+.emoji {
+  width: 10px;
+  height: 10px;
+}
+
+/* ================= SIDEBAR / PREVIOUS FIXTURES ================= */
+.sidebar {
+  position: absolute;
+  top: 70px;
+  right: 0;
+  width: 30%;
+  height: calc(100vh - 70px);
+  background: #e6e6e6;
+  color: #000;
+  overflow-y: auto;
+}
+
+.previous-title{
+  display: none;
+}
+
+.previous-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.previous-button{
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: 100%;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.previous-button:hover .previous-match {
+  background: #e0e0e0;
+  transform: translateX(5px);
+  transition: all 0.3s ease;
+}
+
+.previous-match {
+  background: #f5f5f5;
+  padding: 12px;
+  border-left: 10px solid #d4a017;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.prev-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.prev-teams {
+  font-weight: bold;
+  font-size: 16px;
+  width: 60%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #0b2a5b;
+}
+
+.prev-score {
+  font-weight: bold;
+  width: 20%;
+  text-align: center;
+}
+
+.prev-date {
+  font-size: 13px;
+  color: #555;
+  width: 20%;
+  text-align: right;
+}
+
+/* ================= VENUE ================= */
+.venue {
+  position: absolute;
+  left: 10px;
+  display: block;
+  margin-top: 50px;
+  font-weight: lighter;
+}
+
+.header-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+}
+
+.header-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 70%;
+  height: 100%;
+  background: #0b2a5b;
+  padding: 18px 30px;
+  font-size: 30px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.header-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 30%;
+  height: 70px;
+  background: #0b2a5b;
+  padding: 18px;
+  font-size: 22px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 100vh;
+    height: auto;
+    width: auto;
+    padding: 0;
+    margin: 0;
+  }
+
+  .prev-teams span{
+    color: #0b2a5b;
+  }
+
+  .header-row {
+    position: relative;
+    height: auto;
+    flex-direction: column;
+  }
+  
+  .header-left { 
+    position: relative;
+    order: 1;
+    width: 100%;
+    height: auto;
+    padding: 15px 20px;
+    font-size: 24px;
+  }
+  
+  .header-right {
+    position: relative;
+    order: 4;
+    width: 100%;
+    height: auto;
+    top: auto;
+    right: auto;
+    padding: 15px 20px;
+    font-size: 20px;
+  }
+  
+  .main { 
+    position: relative;
+    order: 3;
+    width: 100%;
+    height: auto;
+    top: 0;
+    left: 0;
+    padding: 20px;
+  }
+  
+  .scoreboard {
+    position: relative;
+    top: 0;
+    height: auto;
+    padding: 20px 0;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: space-around;
+  }
+  
+  .match-info {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    font-size: 14px;
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .team {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .center {
+    width: 30%;
+  }
+  
+  .scorers {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    font-size: 16px;
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding: 0 10px;
+  }
+  
+  .scorers div {
+    width: 45%;
+    font-size: 14px;
+  }
+  
+  .scorers div:first-child {
+    text-align: left !important;
+  }
+  
+  .scorers div:last-child {
+    text-align: right !important;
+  }
+  
+  .sidebar { 
+    position: relative;
+    order: 5;
+    width: 100%;
+    height: auto;
+    top: 0;
+    border-radius: none;
+    color: none;
+    background-size: cover;
+    margin-top: 50px;
+  }
+  
+  .main::before {
+    transform: translateY(-95%);
+    width: 80%;
+    height: 100%;
+    left: -30%;
+  }
+  
+  .score { 
+    font-size: 48px; 
+  }
+  
+  .timer { 
+    font-size: 50px; 
+  }
+  
+  .team-name {
+    font-size: 18px;
+  }
+  
+  .live {
+    font-size: 30px;
+  }
+  
+  .venue {
+    position: relative;
+    left: 0;
+    margin-top: 20px;
+  }
+
+  .header-right{
+    display: none;
+  }
+
+  .previous-title{
+    display: block;
+    color:#ae8208;
+    background-color:#0b2a5b;
+    height: 50px;
+    text-align: center;
+    font-size: 30px;
+  }
+}
+
+.none{
+  display: none;
+}
+  
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header-row">
+  <div class="header-left" id="title">HOCKEY</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="match-info">
+    <div id="fixtureInfo"> </div>
+    <div id="fixtureTime"></div>
+    <div class="venue"> VENUE: JAFAR HOCKEY FIELD </div>
+  </div>
+
+  <div class="scoreboard">
+    <div class="team left">
+      <div class="team-name" id="team1"></div>
+      <div class="score" id="score1"></div>
+    </div>
+
+    <div class="center">
+      <div class="live">LIVE</div>
+      <div class="timer" id="time">0:00</div>
+      <div class="quater" id="quat">Q</div>
+    </div>
+
+    <div class="team right">
+      <div class="team-name" id="team2"></div>
+      <div class="score" id="score2"></div>
+    </div>
+  </div>
+
+  <div class="scorers">
+    <div id="scorers1"></div>
+    <div id="scorers2" style="text-align:right"></div>
+  </div>
+
+</div>
+
+<div class="header-right">PREVIOUS FIXTURES</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="previous-title">PREVIOUS FIXTURES</div>
+  <ul class="previous-list" id="previousList"></ul>
+</div>
+
+<script>
+// UPDATED: Change API URL to your local PHP backend
+const api = 'http://localhost/cricket-api/index.php';
+
+const id = new URLSearchParams(location.search).get('id');
+let timerInterval = null;
+
+const normalize = s => s?.toLowerCase().replace(/\s+/g, '');
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${s.toString().padStart(2,'0')}`;
+}
+
+function parseDate(d) {
+  if (!d) return null;
+  const [day, mon, year] = d.split('-').map(Number);
+  return new Date(year, mon - 1, day);
+}
+
+async function loadMatch() {
+  try {
+    const res = await fetch(`${api}/matches/${id}`);
+    const d = await res.json();
+
+    title.textContent = d.title || 'HOCKEY XI';
+
+    team1.textContent = d.team.toUpperCase();
+    team2.textContent = d.vs.toUpperCase();
+    score1.textContent = d.team1Score;
+    score2.textContent = d.team2Score;
+
+    console.log(typeof(d.quater));
+
+    const newClock = Number(d.matchClock);
+
+    if (Number.isNaN(newClock)){
+      time.textContent = "0:00";
+    } else {
+      time.textContent = formatTime(newClock);
+    }
+
+    if(typeof(d.quater) === 'string'){
+      document.querySelector('.quater').innerHTML = `Q${d.quater}`;
+    } else {
+      document.querySelector('.quater').innerHTML = "Q";
+    }
+
+    if(!d.currentState){
+      document.querySelector('.live').textContent = "";
+    } else {
+      document.querySelector('.live').textContent = "LIVE";
+    }
+
+    fixtureInfo.innerHTML = `${d.team.toUpperCase()} VS ${d.vs.toUpperCase()}<br>${d.venue || ''}`;
+    fixtureTime.textContent = `${d.date || ''} ${d.time || ''}`;
+
+    scorers1.innerHTML = d.goals?.team1?.map(g =>
+      `${g.scorer}      &#x1F3D1  '${g.time}`
+    ).join('<br>') || '';
+
+    scorers2.innerHTML = d.goals?.team2?.map(g =>
+      `${g.scorer}    &#x1F3D1 '${g.time}`
+    ).join('<br>') || '';
+
+    const r = await fetch(`${api}/save-matches`);
+    const matches = await r.json(); 
+
+    const previousList = document.querySelector('.previous-list');
+    previousList.innerHTML = "";
+
+    matches.forEach(m => {
+      const matchDate = parseDate(m.date);
+      const currentMatchDate = parseDate(d.date);
+
+      // Check conditions - CHANGED: m._id to m.id
+      if (matchDate < currentMatchDate) {
+        previousList.innerHTML += `
+        <button class="previous-button" onclick="openMatchDetails('${m.id}')">
+          <li class="previous-match">
+            <div class="prev-row">
+              <span class="prev-teams">${m.team.toUpperCase()} vs ${m.vs.toUpperCase()}</span>
+              <span class="prev-score">${m.team1Score} - ${m.team2Score}</span>
+              <span class="prev-date">${m.date}</span>
+            </div>
+          </li>
+        </button>
+        `;
+      }
+    });
+
+    if(previousList.innerHTML === ''){
+      previousList.classList.add('none');
+    } else {
+      previousList.classList.remove('none');
+    }
+
+  } catch (error) {
+    console.error('Error loading match:', error);
+  }
+}
+
+function moveSidebarForMobile() {
+  const sidebar = document.querySelector('.sidebar');
+  const main = document.querySelector('.main');
+
+  if(window.innerWidth <= 768) {
+    main.appendChild(sidebar);
+  } else {
+    document.body.appendChild(sidebar);
+  }
+}
+
+window.addEventListener('load', moveSidebarForMobile);
+window.addEventListener('resize', moveSidebarForMobile);
+
+function openMatchDetails(matchId) {
+  window.location.href = `newpage.html?id=${matchId}`;
+}
+
+loadMatch();
+setInterval(loadMatch, 1000);
+</script>
+
+</body>
+</html>

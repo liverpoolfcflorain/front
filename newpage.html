@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Match Details</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "DS-DIGIT";
+  src: url("./DS-DIGIT.TTF") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #000;
+  color: #ae8208;
+  overflow: hidden;
+}
+
+/* HEADER */
+.header-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background: #0b2a5b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+}
+
+.header-title {
+  font-size: 30px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: #ae8208;
+}
+
+.back-button {
+  background: #d4a017;
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.back-button:hover {
+  background: #ae8208;
+  transform: scale(1.05);
+}
+
+/* MAIN CONTENT */
+.main {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 70px);
+  padding: 30px;
+  overflow: hidden;
+}
+
+/* BACKGROUND LOGO */
+.main::before {
+  content: "";
+  position: absolute;
+  left: -35%;
+  top: 130%;
+  transform: translateY(100%);
+  width: 70%;
+  height: 100%;
+  background: url('./a7218a52-bd99-4332-8ed5-a35619d78cec1.jpg') no-repeat center;
+  background-size: contain;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* MATCH INFO */
+.match-info {
+  position: absolute;
+  top: 10px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: lighter;
+}
+
+.venue {
+  margin-top: 10px;
+  font-weight: lighter;
+}
+
+/* SCOREBOARD */
+.scoreboard {
+  position: absolute;
+  top: 120px;
+  left: 0;
+  width: 100%;
+  height: 240px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+}
+
+.team {
+  text-align: center;
+}
+
+.team-name {
+  font-size: 24px;
+  font-weight: bold;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ae8208;
+  margin-bottom: 20px;
+}
+
+.score {
+  font-size: 90px;
+  color: #db0202c6;
+  font-family: "DS-DIGIT", monospace;
+}
+
+.center {
+  text-align: center;
+}
+
+.timer {
+  font-size: 80px;
+  font-family: "DS-DIGIT", monospace;
+  color: rgb(22, 208, 22);
+}
+
+/* SCORERS */
+.scorers {
+  position: absolute;
+  top: 400px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 26px;
+  color: #db0202c6;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.scorers div {
+  width: 45%;
+}
+
+.scorers div:last-child {
+  text-align: right;
+}
+
+.loading {
+  text-align: center;
+  font-size: 24px;
+  padding: 100px;
+  color: #ae8208;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  body {
+    overflow-y: auto;
+  }
+
+  .header-row {
+    position: relative;
+    height: auto;
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .header-title {
+    font-size: 24px;
+  }
+
+  .back-button {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .main {
+    position: relative;
+    top: 0;
+    height: auto;
+    padding: 20px;
+    overflow: visible;
+  }
+
+  .match-info {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    font-size: 14px;
+    gap: 5px;
+  }
+
+  .scoreboard {
+    position: relative;
+    top: 0;
+    height: auto;
+    padding: 20px 0;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .team {
+    width: 30%;
+  }
+
+  .center {
+    width: 30%;
+  }
+
+  .score {
+    font-size: 48px;
+  }
+
+  .timer {
+    font-size: 50px;
+  }
+
+  .team-name {
+    font-size: 18px;
+  }
+
+  .scorers {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    font-size: 16px;
+    margin-top: 20px;
+  }
+
+  .scorers div {
+    font-size: 14px;
+  }
+
+  .main::before {
+    transform: translateY(-85%);
+    width: 70%;
+    height: 100%;
+    left: -30%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header-row">
+  <div class="header-title" id="title">HOCKEY XI</div>
+  <button class="back-button" onclick="goBack()">← BACK TO LIVE</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div id="loadingMessage" class="loading">Loading match details...</div>
+  
+  <div id="matchContent" style="display: none;">
+    <div class="match-info">
+      <div id="fixtureInfo"></div>
+      <div id="fixtureTime"></div>
+      <div class="venue" id="venue">VENUE: JAFAR HOCKEY FIELD</div>
+    </div>
+
+    <div class="scoreboard">
+      <div class="team left">
+        <div class="team-name" id="team1"></div>
+        <div class="score" id="score1"></div>
+      </div>
+
+      <div class="center">
+        <div class="timer" id="time">0:00</div>
+      </div>
+
+      <div class="team right">
+        <div class="team-name" id="team2"></div>
+        <div class="score" id="score2"></div>
+      </div>
+    </div>
+
+    <div class="scorers">
+      <div id="scorers1"></div>
+      <div id="scorers2"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// UPDATED: Change API URL to your local PHP backend
+const api = 'http://localhost/cricket-api/index.php';
+const matchId = new URLSearchParams(location.search).get('id');
+console.log('Match ID:', matchId);
+
+function goBack() {
+  window.history.back();
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${s.toString().padStart(2,'0')}`;
+}
+
+async function loadMatchDetails() {
+  if (!matchId) {
+    document.getElementById('loadingMessage').textContent = 'No match ID provided!';
+    return;
+  }
+
+  try {
+    const res = await fetch(`${api}/save/${matchId}`);
+    
+    if (!res.ok) {
+      throw new Error('Match not found');
+    }
+
+    const d = await res.json();
+
+    // Hide loading, show content
+    document.getElementById('loadingMessage').style.display = 'none';
+    document.getElementById('matchContent').style.display = 'block';
+
+    // Update header title
+    document.getElementById('title').textContent = d.title || 'HOCKEY XI';
+
+    console.log('Match data:', d);
+
+    // Update teams and scores
+    document.getElementById('team1').textContent = d.team.toUpperCase();
+    document.getElementById('team2').textContent = d.vs.toUpperCase();
+    document.getElementById('score1').textContent = d.team1Score || 0;
+    document.getElementById('score2').textContent = d.team2Score || 0;
+
+    // Update timer
+    const matchClock = Number(d.matchClock);
+    if (Number.isNaN(matchClock)) {
+      document.getElementById('time').textContent = "0:00";
+    } else {
+      document.getElementById('time').textContent = formatTime(matchClock);
+    }
+
+    // Update match info
+    document.getElementById('fixtureInfo').innerHTML = 
+      `${d.team.toUpperCase()} VS ${d.vs.toUpperCase()}<br>${d.venue || ''}`;
+    document.getElementById('fixtureTime').textContent = 
+      `${d.date || ''} ${d.time || ''}`;
+    document.getElementById('venue').textContent = 
+      `VENUE: ${d.venue || 'JAFAR HOCKEY FIELD'}`;
+
+    // Update scorers (goals are stored as JSON in MySQL)
+    if (d.goals && d.goals.team1) {
+      document.getElementById('scorers1').innerHTML = d.goals.team1.map(g =>
+        `${g.scorer} &#x1F3D1 '${g.time}`
+      ).join('<br>') || '';
+    }
+
+    if (d.goals && d.goals.team2) {
+      document.getElementById('scorers2').innerHTML = d.goals.team2.map(g =>
+        `${g.scorer} &#x1F3D1 '${g.time}`
+      ).join('<br>') || '';
+    }
+
+  } catch (error) {
+    console.error('Error loading match:', error);
+    document.getElementById('loadingMessage').textContent = 'Error loading match details: ' + error.message;
+  }
+}
+
+loadMatchDetails();
+</script>
+
+</body>
+</html>
